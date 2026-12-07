@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mindmap Sự kiện TT ĐMST · VDCD Group</title>
+<meta name="description" content="Sơ đồ tư duy bộ tài liệu Sự kiện công nhận Trung tâm Đổi mới sáng tạo Ninh Bình – VDCD Group">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Bố cục: ô gốc ở giữa, nhóm 1 + 2 bên trái, nhóm 3-4-5-6 bên phải, nối bằng đường cong */
+:root{
+  --bg:#F3F3F2; --surface:#FFFFFF; --ink:#111111; --muted:#5E5E5C; --line:#BDBDB9; --edge:#E1E1DE; --hover:#FBEDEE;
+  --red:#E30613; --hubbg:#111111; --hubfg:#FFFFFF;
+  --t-doc:#1F5FBF; --t-xls:#1C7C45; --t-pdf:#C2141E; --t-img:#86600F; --t-vid:#5B3FA8;
+  --display:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --body:"Mona Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.35;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1600px;margin:0 auto;padding:22px 20px 30px}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--red);outline-offset:2px;border-radius:8px}
+
+.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.eyebrow{font-family:var(--display);font-weight:700;font-size:16px;letter-spacing:.1em;text-transform:uppercase}
+.eyebrow b{color:var(--red)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px;color:var(--muted)}
+
+.tag{flex:none;font-style:normal;font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+  padding:2px 6px;border-radius:5px;border:1.5px solid currentColor;min-width:46px;text-align:center;line-height:1.3}
+.tag.doc{color:var(--t-doc)}.tag.xls{color:var(--t-xls)}.tag.pdf{color:var(--t-pdf)}.tag.img{color:var(--t-img)}.tag.vid{color:var(--t-vid)}
+
+.board{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:48px;align-items:center}
+svg.links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+svg.links path{fill:none;stroke:var(--line);stroke-width:2}
+svg.links circle{fill:var(--red)}
+.side{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1;min-width:0}
+
+.hub{position:relative;z-index:1;background:var(--hubbg);color:var(--hubfg);border-radius:18px;padding:24px 20px;display:flex;flex-direction:column;gap:10px}
+.hub .k{font-family:var(--display);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700}
+.hub h1{font-family:var(--display);font-size:26px;font-weight:700;line-height:1.12;margin:0}
+.hub .d{font-size:15.5px;opacity:.8;margin:0}
+.hub .s{font-family:var(--display);font-size:16px;font-weight:600}
+.hub .s b{color:var(--red)}
+.hub a.open{align-self:flex-start;background:var(--red);color:#fff;font-weight:600;font-size:15.5px;padding:9px 15px;border-radius:999px}
+.hub a.open:hover{filter:brightness(1.12)}
+
+.card{background:var(--surface);border:1.5px solid var(--edge);border-radius:14px;padding:12px 14px}
+.ch{display:flex;align-items:center;gap:10px;padding:2px 2px 9px;border-bottom:1px solid var(--edge);margin-bottom:6px}
+.num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;
+  font-family:var(--display);font-weight:700;font-size:16px}
+.ct{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.2;flex:1;min-width:0}
+.cnt{flex:none;font-size:14px;color:var(--muted)}
+.go{flex:none;color:var(--muted);font-size:16px}
+a.ch:hover .ct,a.sh:hover .st,a.ch:hover .go,a.sh:hover .go{color:var(--red)}
+
+.sec+.sec{margin-top:6px}
+.sh{display:flex;align-items:center;gap:8px;padding:6px 2px 2px}
+.sh .sn{font-family:var(--display);font-weight:700;font-size:14.5px;color:var(--red)}
+.sh .st{font-family:var(--display);font-weight:700;font-size:16.5px;flex:1;min-width:0}
+.lbl{font-family:var(--display);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px 4px 2px}
+
+.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px 10px;list-style:none;margin:0;padding:0}
+.files a{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:16px;min-height:36px}
+.files a span{min-width:0}
+.files a:hover{background:var(--hover);color:var(--red)}
+
+footer{margin-top:18px;font-size:14px;color:var(--muted);text-align:center}
+
+@media (max-width:1050px){
+  .board{grid-template-columns:minmax(0,1fr);gap:14px}
+  .hub{order:-1}
+  svg.links{display:none}
+}
+@media (max-width:600px){.files{grid-template-columns:minmax(0,1fr)}.wrap{padding:16px 14px 24px}}
+@media (prefers-reduced-motion:no-preference){.files a,a.ch,a.sh{transition:background .15s,color .15s}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="eyebrow"><b>VDCD Group</b> · Bộ tài liệu sự kiện 22.10.2026</div>
+    <div class="legend"><i class="tag doc">Word</i><i class="tag xls">Excel</i><i class="tag pdf">PDF</i><i class="tag img">Ảnh</i><i class="tag vid">Video</i><span>· bấm để mở trên Google Drive</span></div>
+  </div>
+
+  <div class="board" id="board">
+    <svg class="links" id="links" aria-hidden="true"></svg>
+    <div class="side" id="left"></div>
+    <div class="hub" id="hub">
+      <span class="k">Thư mục gốc</span>
+      <h1>Sự kiện công nhận TT ĐMST</h1>
+      <p class="d">Hội nghị ra mắt Trung tâm Đổi mới sáng tạo Ninh Bình</p>
+      <span class="s" id="stats"></span>
+      <a class="open" href="https://drive.google.com/drive/folders/1vpiJzG3xP-Gu27utxtf57j5cdJgzLcfv" target="_blank" rel="noopener">Mở thư mục gốc ↗</a>
+    </div>
+    <div class="side" id="right"></div>
+  </div>
+
+  <footer>© VDCD Group · Tài liệu nội bộ</footer>
+</div>
+
+<script>
+var F=function(id){return "https://drive.google.com/drive/folders/"+id;};
+var D=function(id){return "https://drive.google.com/file/d/"+id+"/view";};
+var TAG={doc:"Word",xls:"Excel",pdf:"PDF",img:"Ảnh",vid:"Video"};
+
+var G={
+ g1:{n:"1",t:"Thiết kế, in ấn",id:"1WiWrndPVHUF3ANi9tnLTtkav71pUgxKM",subs:[
+  {n:"1.1",t:"Trình chiếu sân khấu (Backled)",id:"1E4ClSPqxUomolytPcAYR9Av9epIpyIxx",f:[
+   ["Bộ backled tổng hợp","pdf","1Kyz6iKbuu9LML_iGoVNEXTCJE0NdEv4x"],
+   ["Bộ backdrop tổng hợp","img","1VhQqTdwaQuHfVHhcYofVznPIhXqY4BVN"],
+   ["Video bấm nút ra mắt","vid","1vo_gtutb4La4nTH1PdVih6esVHOKpVgl"],
+   ["Chính sân khấu","img","1An-8epnggE1o2cLZv3ZNU7r6-CDnAj3G"],
+   ["Cánh 2","img","1IkOLmcoWYJFMWoMpMOqFssZ8fo2xPe8w"],
+   ["2 bên cánh gà","img","13yF9ntNH06clK8iznZyraBWyDF_nllGB"],
+   ["Chào mừng ngang 1","img","1n31YaYx7MtenwzIjDTPwjiMSifa0Z4pg"],
+   ["Chào mừng ngang 2","img","1uXc07LTQQLFUjY2r83HGdhMfU28uM3DF"],
+   ["Chào mừng ngang 3","img","1DaGTTxrUG_npHbfAPz7EARRCKFWLWzPu"],
+   ["Công bố QĐ ra mắt","img","10htNab9nWmGf9EQu11p-7RwOVpyYBr2Q"],
+   ["Khen thưởng tập thể","img","1Iqo-fSRq7rGTBuwpM8YnlaUvzNWnpZ3o"],
+   ["Khen thưởng cá nhân","img","1GKz7vDtWjigB8qv5O2ivm7WsnJVwAzzn"],
+   ["Ký kết MOU","img","16r2syRFUmQE8iDwW22CPNgCdwMGMX1-C"],
+   ["Tiệc chiêu đãi","img","14z8dd_E5qhZI9qiNCYjW3JV1tdz3hHJt"]]},
+  {n:"1.2",t:"Backdrop, Standee",id:"1bwSC2FD3lPBX5MJ04Qf2V4Lp--DkZkzV",f:[
+   ["Backdrop check-in","img","1aU81rYd5Slc2jepMeph5D2m_mkfRwuKh"],
+   ["Backdrop trưng bày SP","img","1kro6RblFvQbQjk1XL1bqsXgdkCA4fkpT"],
+   ["Standee hội nghị","img","1IV7QChRDRmBHBzNV1hHXztQR-KbAVbxr"],
+   ["Standee thăm TT","img","1vbUSNTrBBHhLeSs0XXmdlk_DRUhSMPx9"],
+   ["Backled thăm TT","img","1wnJHyNrNFwvydSWN-42ZMEVZVE5qdNTO"]]},
+  {n:"1.3",t:"Thư mời, biển tên, thẻ BTC, sơ đồ",id:"1FHC169DLrZlz7KAEdzI3iyVQ5jPfwXLo",f:[
+   ["Thư mời hội nghị","pdf","1VkytHYyat_SKpmfwMTVE7Nh_RL0rYtOj"],
+   ["Thư mời tham quan","pdf","16bBodAIDPv-rBu1MKTSkPJS9DIhU0EPk"],
+   ["Biển tên đại biểu","pdf","1ySqAIITULa_9X5f_DjHWUu94sKdsHXZo"],
+   ["Thẻ BTC + bìa MC","pdf","1_qAPskE80dnewdLt9feuHbEOVvDAufgF"],
+   ["Standcard trưng bày","pdf","1xROogTKCAJWrLR-zgeQTQEJE8DKHPgoo"],
+   ["Sơ đồ tổng","img","11lQ_JGRDKFVwxjz25B1QUk9MKWuyV1BK"],
+   ["Sơ đồ sảnh, trưng bày","img","1DuJ-JDpCbJUGmQ8VIVFsZ6NucJeA23yu"],
+   ["Sơ đồ legend","img","1dDZJuvclmV3guwc_qBFuhHWSv9dvD5YT"]]}]},
+ g2:{n:"2",t:"Quà tặng",id:"1ulfld0RNe-mPf-XI4SaL36xMKjFgZjK6",f:[
+   ["Mẫu quà tặng 1","img","1D9cAmUx4HWb3i1nA7GFmmdQMJKUGeFbA"],
+   ["Mẫu quà tặng 2","img","1Lwmk0tWCFeyh1-8PXyCSRpbMufI-nMU0"]]},
+ g3:{n:"3",t:"Phát biểu, lời dẫn MC, TCBC",id:"1eO6CDC_IYuQX1cd4UIbRsrbUbsrVDiSY",f:[
+   ["Kịch bản MC","doc","1-KbbX82AGBYJv5jAkTdwVRU4pTwsRwLm"],
+   ["Phát biểu khai mạc","doc","1F3lqYNHjAGY5Mk6KuIvVmqHQC4g-yzdY"],
+   ["Phát biểu báo cáo","doc","1zwy5Hlwj2Bg_hq-DW4FMqij3Xg5FDaEo"],
+   ["Thông cáo báo chí","doc","1_revTpENBIJah6zKbyKZmTPL_f61bz-w"]]},
+ g4:{n:"4",t:"Phim chiếu tại sự kiện",id:"1QqN_qJAhUqLSPSTM8yD5zdCzJlKOm1ex",f:[
+   ["Phim TT ĐMST","vid","1FjxUNpffT_fNW2NLe-xUssejZdN027gb"],
+   ["Kịch bản phim","doc","1amx4FznqyW7gd2FIHPFV4NG0DfbTUQMj"],
+   ["Lời bình phim","doc","1ql5EsrRs7ck5OuGB5ikuL8qLIsH-FwKO"]]},
+ g5:{n:"5",t:"Hồ sơ khen thưởng",id:"1ABBOsB8Tc1MkxB7TUnnSCTah7BWlrwbG",groups:[
+   ["Quyết định & tờ trình",[
+    ["QĐ khen thưởng ĐMST","pdf","1H7ggroTazb2WhU712BFxogdnJfkbR2-Y"],
+    ["Tờ trình tổng","doc","17qHLjaZwC_2OnEPJO14WIhActNFzEyRa"],
+    ["DS đề nghị khen thưởng","doc","1OKxB_vT6tWRKLRHWSigT4KmyKuhqJXlU"]]],
+   ["Báo cáo thành tích (tập thể & cá nhân)",[
+    ["Tập thể VDCD Group","doc","1aHE1qgL1pSwS8l9wyTvfz3Jw74to3hHC"],
+    ["Ông Lương Minh Tường","doc","12pTnfoI1wDLNQv8eENY6DAVqwz-MjH9f"],
+    ["Ông Phạm Trung Kiên","doc","1zwEIiP5z2XEKL89aNtMh6yyeVOLeL4Bt"],
+    ["Ông Nguyễn Trung Dũng","doc","1v8EHxRiGJ8EuDNkGG2t-qIyCVme4VLO_"],
+    ["Ông Đỗ Quốc Việt","doc","1NTBw8g11ld8OwTX-lrVNgbpqC-E-Xjdf"],
+    ["Ông Trần Tuấn Cường","doc","1Lp_XGb6-GSR493yl9upPeHMyrPUsIaJW"]]],
+   ["Công văn xin xác nhận",[
+    ["Thuế","doc","1s0W0GiBCwxuKWt-2NLkEcTqIrG4URlal"],
+    ["BHXH","doc","1TIIV1DDms3B82z0_nvgM_PzamOE-Fn7N"],
+    ["Công an","doc","17HDUU8ooVqymvxa8a5MNVZEU4COTvpGa"],
+    ["UBND phường","doc","1Lg1fqwTumWUPQW3AWrAJNt4PN2m8tSxH"]]]]},
+ g6:{n:"6",t:"Kế hoạch, checklist, khách mời",id:"1VVbCuwlj5Pw3rRrWyzkRE_5EGKu-EqOi",f:[
+   ["Checklist sự kiện","xls","1lYTm5x7Hg823nd7NpOfhIdCenkow8N_w"],
+   ["Agenda chương trình","xls","1i07qayWsjp-RGhPyQRzsoXgo58X3gzKL"],
+   ["Danh sách khách mời","xls","1UeN_Sr1uYDbBdjA-1ercMQRbI-jIw9kW"]]}
+};
+
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function L(h,c,inner){return '<a class="'+c+'" href="'+h+'" target="_blank" rel="noopener">'+inner+'</a>';}
+function files(f){return '<ul class="files">'+f.map(function(x){return '<li>'+L(D(x[2]),"",'<i class="tag '+x[1]+'">'+TAG[x[1]]+'</i><span>'+esc(x[0])+'</span>')+'</li>';}).join("")+'</ul>';}
+function count(b){
+  if(b.f) return b.f.length;
+  if(b.subs) return b.subs.reduce(function(s,x){return s+x.f.length;},0);
+  return b.groups.reduce(function(s,x){return s+x[1].length;},0);
+}
+function head(b){return L(F(b.id),"ch",'<span class="num">'+b.n+'</span><span class="ct">'+esc(b.t)+'</span><span class="cnt">'+count(b)+' tệp</span><span class="go">↗</span>');}
+function card(b){
+  var body;
+  if(b.subs){
+    body=b.subs.map(function(s){return '<div class="sec">'+L(F(s.id),"sh",'<span class="sn">'+s.n+'</span><span class="st">'+esc(s.t)+'</span><span class="cnt">'+s.f.length+'</span><span class="go">↗</span>')+files(s.f)+'</div>';}).join("");
+  }else if(b.groups){
+    body=b.groups.map(function(g){return '<div class="lbl">'+esc(g[0])+'</div>'+files(g[1]);}).join("");
+  }else body=files(b.f);
+  return '<div class="card" data-link>'+head(b)+body+'</div>';
+}
+document.getElementById("left").innerHTML=card(G.g1)+card(G.g2);
+document.getElementById("right").innerHTML=[G.g3,G.g4,G.g5,G.g6].map(card).join("");
+var total=0,all=[G.g1,G.g2,G.g3,G.g4,G.g5,G.g6];
+all.forEach(function(b){total+=count(b);});
+document.getElementById("stats").innerHTML='<b>6</b> nhóm · <b>'+total+'</b> tệp';
+
+var board=document.getElementById("board"),svg=document.getElementById("links"),hub=document.getElementById("hub");
+function draw(){
+  if(getComputedStyle(svg).display==="none"){svg.innerHTML="";return;}
+  var B=board.getBoundingClientRect(),H=hub.getBoundingClientRect(),hy=H.top+H.height/2-B.top,out="";
+  board.querySelectorAll(".card[data-link]").forEach(function(c){
+    var C=c.getBoundingClientRect(),hd=c.querySelector(".ch").getBoundingClientRect();
+    var y=hd.top+hd.height/2-B.top,left=C.right<=H.left+1;
+    var x1=left?H.left-B.left:H.right-B.left,x2=left?C.right-B.left:C.left-B.left,mx=(x1+x2)/2;
+    out+='<path d="M'+x1+','+hy+' C'+mx+','+hy+' '+mx+','+y+' '+x2+','+y+'"/><circle cx="'+x2+'" cy="'+y+'" r="4"/>';
+  });
+  svg.innerHTML=out+'<circle cx="'+(H.left-B.left)+'" cy="'+hy+'" r="5"/><circle cx="'+(H.right-B.left)+'" cy="'+hy+'" r="5"/>';
+}
+draw();
+if(window.ResizeObserver){new ResizeObserver(draw).observe(board);}else{window.addEventListener("resize",draw);}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>
+</body>
+</html>
